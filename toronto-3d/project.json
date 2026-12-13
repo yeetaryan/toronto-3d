@@ -64,6 +64,7 @@
   ],
   "publishing": {
     "artifact": "Private Claude artifact (visible only to the owner)",
-    "github": "Not connected yet; waiting for the author's go-ahead"
+    "github": "Public repository github.com/yeetaryan/toronto-3d",
+    "website": "GitHub Pages: https://yeetaryan.github.io/toronto-3d/"
   }
 }
