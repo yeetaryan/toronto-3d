@@ -1,0 +1,69 @@
+{
+  "name": "toronto-3d",
+  "title": "Toronto in 3D",
+  "status": "experiment",
+  "author": "Aryan",
+  "summary": "An interactive, stylized 3D model of downtown Toronto that runs in a web browser. You can orbit around the city, fly to landmarks, and switch between day, sunset and night.",
+  "what_it_does": [
+    "Draws downtown Toronto in 3D: the CN Tower and Rogers Centre are hand-modeled, and about 9,700 more buildings are generated on a street grid.",
+    "Shows Lake Ontario with reflective, animated water, plus the Toronto Islands, Billy Bishop Airport, the Gardiner Expressway and the rail corridor.",
+    "Lets you drag to orbit, scroll to zoom and right-drag to pan, or press a button to fly the camera to a landmark.",
+    "Switches smoothly between day, sunset and night lighting. At night, windows and street lights turn on and the CN Tower lights cycle through colours.",
+    "Animates traffic on the Gardiner, GO trains, an Islands ferry and drifting clouds.",
+    "Has a Settings panel with live performance stats and switches for the heavier visual effects.",
+    "Works on phones: touch to orbit and pinch to zoom, a thumb-friendly control bar in portrait, a single swipeable row in landscape, camera framing adjusted for tall screens, and lighter graphics defaults."
+  ],
+  "how_to_run": {
+    "command": "python -m http.server 8765 --directory toronto-3d",
+    "open": "http://localhost:8765",
+    "note": "Use a local web server: browsers block the page's script imports when the file is opened directly. Three.js loads from a CDN, so you need an internet connection."
+  },
+  "tech": {
+    "files": ["index.html"],
+    "library": "Three.js 0.170.0 (loaded from cdn.jsdelivr.net through an import map)",
+    "build_step": false,
+    "addons_used": ["OrbitControls", "Sky", "Water", "EffectComposer", "UnrealBloomPass", "OutputPass", "CSS2DRenderer"],
+    "textures": "All generated in code (canvas and data textures); no image files"
+  },
+  "landmarks": [
+    { "name": "CN Tower", "height_m": 553, "modeled": "by hand" },
+    { "name": "Rogers Centre", "height_m": 86, "modeled": "by hand" },
+    { "name": "First Canadian Place", "height_m": 298, "modeled": "simplified" },
+    { "name": "Scotia Plaza", "height_m": 275, "modeled": "simplified" },
+    { "name": "TD Centre", "modeled": "simplified" },
+    { "name": "Royal Bank Plaza", "modeled": "simplified" },
+    { "name": "Brookfield Place", "modeled": "simplified" },
+    { "name": "CIBC Square", "modeled": "simplified" },
+    { "name": "Toronto City Hall", "modeled": "simplified" },
+    { "name": "Union Station", "modeled": "simplified" },
+    { "name": "Scotiabank Arena", "modeled": "simplified" }
+  ],
+  "views": {
+    "1": "Overview",
+    "2": "CN Tower",
+    "3": "Rogers Centre",
+    "4": "Financial District",
+    "5": "Waterfront",
+    "6": "From the Islands"
+  },
+  "settings": {
+    "stats": "Frame rate, frame time, draw calls, triangles, building and tree counts, camera position and current lighting",
+    "shadows": "Building shadows from the sun or moon",
+    "bloom": "Glow around bright lights, strongest at night",
+    "water_reflections": "Live mirror reflections in the lake; turning this off switches to plain, cheaper water",
+    "clouds": "Drifting cloud layer",
+    "traffic": "Cars, GO trains and the ferry",
+    "labels": "Landmark name tags (clickable)",
+    "render_quality": "Low, Medium or High resolution; lower is faster on weaker graphics",
+    "saved_in": "The browser's localStorage, so your choices stay on this device"
+  },
+  "limitations": [
+    "Building positions and heights are approximate, not survey-accurate.",
+    "The street grid is aligned to the screen axes; the real grid is rotated about 17 degrees.",
+    "Apart from the landmarks, buildings are generated and do not match real addresses."
+  ],
+  "publishing": {
+    "artifact": "Private Claude artifact (visible only to the owner)",
+    "github": "Not connected yet; waiting for the author's go-ahead"
+  }
+}
